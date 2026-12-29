@@ -1,18 +1,16 @@
-{%- comment -%} 협력 고객사 마퀴 (데이터: _data/clients.yml). 두 번째 트랙은 끊김 없는 루프용 복제본. {%- endcomment -%}
-<section class="cs-clients" aria-label="협력 고객사">
+{%- comment -%} 협력 고객사와 실적 (고객사 데이터: _data/clients.yml, 숫자는 _pages/portfolio.html 과 맞춰 유지) {%- endcomment -%}
+<section class="cs-clients" aria-label="협력 고객사와 실적">
   <div class="cs-clients__inner">
     <p class="cs-clients__label">함께한 고객사</p>
-    <div class="cs-marquee">
-      <ul class="cs-marquee__track">
-        {%- for client in site.data.clients %}
-        <li><i class="fas fa-building"></i>{{ client }}</li>
-        {%- endfor %}
-      </ul>
-      <ul class="cs-marquee__track" aria-hidden="true">
-        {%- for client in site.data.clients %}
-        <li><i class="fas fa-building"></i>{{ client }}</li>
-        {%- endfor %}
-      </ul>
-    </div>
+    <ul class="cs-clients__list">
+      {%- for client in site.data.clients %}
+      <li>{{ client }}</li>
+      {%- endfor %}
+    </ul>
+    <ul class="cs-facts">
+      <li><strong>15+</strong> 완료 프로젝트</li>
+      <li><strong>10+</strong> 협력 고객사</li>
+      <li><strong>20+</strong> IoT 측정기기 설치 현장</li>
+    </ul>
   </div>
 </section>

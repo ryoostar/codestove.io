@@ -67,9 +67,9 @@ bundle exec jekyll serve
   - `image-text-row`: Component for image+text rows
   - `gallery`: Gallery component for showcasing images
   - `popup.html`: Cookie/CDN consent banner (controlled by `show-popup` in _config.yml)
-  - `cs-hero.html`: Typographic homepage hero (rolling keyword, floating tags, gradient blobs). Included from `_pages/index.html`; the theme's `page__hero.html` is no longer used on the homepage.
-  - `head/custom.html`: Favicons + Pretendard webfont + AOS CSS (CDN)
-  - `scripts.html`: Loads `main.min.js`, then AOS JS (CDN) and `assets/js/codestove.js`
+  - `cs-hero.html`: Homepage hero: headline with a rolling keyword, plus a real installation photo and app screen. Included from `_pages/index.html`; the theme's `page__hero.html` is no longer used on the homepage.
+  - `head/custom.html`: Favicons + Pretendard webfont (CDN)
+  - `scripts.html`: Loads `main.min.js`, then `assets/js/codestove.js`
   - `editables/`: Custom editable components
 
 ### Styling
@@ -82,14 +82,14 @@ bundle exec jekyll serve
 
 - **_sass/_custom-styles.scss**: Custom overrides (imported by `assets/css/main.scss`). This is the ACTIVE file.
   `assets/css/custom-styles.css` is a stale, unused copy — do not edit it.
-- **_sass/_codestove.scss**: CodeStove design system (design tokens, glass masthead, typographic hero, AOS helpers, reduced-motion). Imported last in `main.scss`.
+- **_sass/_codestove.scss**: CodeStove design system (tokens, base type, masthead, all homepage/portfolio/legal blocks, motion, reduced-motion). Imported last in `main.scss`.
 - **_sass/oneflow/skins/_codestove.scss**: Active skin (`oneflow-skin: "codestove"`). Sets Pretendard as the global font and brand colors.
 
 ### JavaScript
 - **assets/js/**:
   - `_main.js`: Main JavaScript source (unminified)
   - `main.min.js`: Production minified bundle (generated)
-  - `codestove.js`: Not part of the bundle. Initializes AOS (`once: true`, 800ms) and runs the hero rolling keyword. Honors `prefers-reduced-motion`.
+  - `codestove.js`: Not part of the bundle. Masthead scroll shadow and the hero rolling keyword. Honors `prefers-reduced-motion`.
   - `plugins/`: jQuery plugins (fitvids, magnific-popup, greedy-navigation, smooth-scroll, gumshoe, etc.)
   - `vendor/jquery/`: jQuery library
   - Build process concatenates and minifies all JS files into `main.min.js`
@@ -217,27 +217,26 @@ Value: ryoostar.github.io
 ### Custom Design Features
 
 **Active stylesheets** (compiled via `assets/css/main.scss`):
-- `_sass/_codestove.scss` – the CodeStove design system (redesign started 2026-10-29): CSS tokens (`--cs-*`), glass masthead, typographic hero, section layout (`--cs-max` reading width, centered `h1`/muted `h2`, `.cs-section-intro`), `.cs-feature` cards, image rows, contact cards, `.cs-badge`, `.cs-legal` page, responsive + reduced-motion rules. Put new styles here.
-- `_sass/_custom-styles.scss` – the few older customizations still active (smooth scroll, gallery hover, section separator, itr hover). Everything else (highlight boxes, contact cards, IoT ad grid, the whole portfolio page) moved to `_codestove.scss`.
+- `_sass/_codestove.scss` – the design system. Put new styles here. GitHub Pages compiles with Ruby Sass 3.7: outside custom properties, write CSS `min()`/`max()` as `#{"max(...)"}` and wrap mixed-unit sums inside `clamp()` in `calc()`, or the whole stylesheet fails to build.
+- `_sass/_custom-styles.scss` – gallery only. Do not add `scroll-behavior: smooth`: it fights the SmoothScroll plugin in `main.min.js` and anchors stop short.
 - `assets/css/custom-styles.css` is an old, unused copy. Do not edit it.
 
-**Design Components (index page, top to bottom):**
-- **Hero** (`_includes/cs-hero.html`): eyebrow pill, title with rolling gradient keyword (`.cs-roll`), lead, dark/ghost CTAs, proof strip (`.cs-hero__proof` – numbers count up via `data-count`; keep them in sync with the portfolio stats), floating tags, blurred gradient blobs, dot grid, scroll indicator.
-- **Clients marquee** (`_includes/cs-clients.html`, data in `_data/clients.yml`): full-bleed band under the hero; two identical `.cs-marquee__track` lists (second is `aria-hidden`) scroll with a CSS keyframe, pause on hover, wrap statically under reduced motion.
-- **Enterprise**: `.cs-feature` cards (AI / full-stack) + `.cs-value` cards (성능 · 안정성 · 확장성). The old `figure.third` stock-image tiles were removed (files still in `assets/images/software-*.webp`).
-- **AIoT**: image rows (`.itr-container`); the image containers carry `data-parallax="0.1"`. `codestove.js` writes a `--py` custom property on them and the stylesheet applies it to `.itr-image`, so the measured rect never includes the offset. Disabled under 768px and under reduced motion.
-- **IoT Business**: `.cs-notice` (legal obligation callout), three `.cs-strength` cards, the `.cs-process` stepper (five `.cs-step` items; one is `.is-active`, auto-advances every 3s while in view, pauses on hover, click/Enter/Space selects) and the `.cs-iot-contact` pill (phone + iot@codestove.io). This replaced the two `iot-advertise-*.png` images; their text content was moved into the markup.
-- **Portfolio preview** (`#projects`): `.cs-carousel` with a scroll-snap `.cs-carousel__track` of `.cs-project` cards rendered from `_data/featured_projects.yml` (keep it in sync with `_pages/portfolio.html`), prev/next buttons, and a link to `/portfolio/`.
-- **Contact**: dark `.cs-contact` block (same look as the portfolio CTA) holding the three `.contact-card.contact-card--glass` cards.
+**Design direction (since 2026-12-29, reviewed with the Impeccable skill):** real photos and product screens carry the page; type, hairlines and one blue do the rest. Deliberately removed, do not bring back: gradient text, blurred blobs, floating tags, eyebrow pills above headings, icon-tile card grids, 01/02/03 numbering, logo marquee, count-up numbers, scroll fade-ins (AOS). Text is left-aligned. Check changes with `~/.claude/skills/impeccable/scripts/impeccable detect <url>` (all three pages report no findings).
 
-**Portfolio page (`_pages/portfolio.html`):** compact typographic hero (`.cs-page-hero`, no stock photo), a **live apps** block (`.cs-apps` > `.cs-app` cards for 하하하 바이블 탐험, NWBW, 에코브리티 with App Store / Google Play / website `.cs-store-btn` links; icons in `assets/images/apps/*.webp`, 256px squares copied from each app repo), pill filter buttons, alternating timeline with white cards and black year pills, white stat cards whose numbers count up (`.stat-number[data-count][data-suffix]`), and a dark CTA block (`.portfolio-cta`, `.cs-btn--light`). Timeline cards may carry a `.timeline-links` row of store buttons (2026 app launches, 2023 에코브리티). The timeline/stat reveal uses the page's own IntersectionObserver (`.visible`), not AOS; the count-up lives in `codestove.js`. All portfolio styles are in `_codestove.scss`.
+**Homepage blocks (top to bottom):**
+- **Hero** (`_includes/cs-hero.html`): `aiot-2.webp` (real installation) with the NWBW phone screen overlapping. The keyword (`.cs-roll`) turns once and settles on the first item; the title size is tuned so the longest keyword fits on one line, so re-check when changing keywords.
+- **Clients + facts** (`_includes/cs-clients.html`, data in `_data/clients.yml`): static wrapped list and the 15+/10+/20+ figures (keep in sync with the portfolio page).
+- **Enterprise**: `.cs-split` – sticky `.cs-head` beside `.cs-rows` (term + description).
+- **AIoT**: `.cs-field`, two unequal photos. `aiot-care.webp` is a crop of the AI-looking `aiot-3.webp` that hides its garbled text; replace it with a real photo when available.
+- **IoT Business** (tinted band): `.cs-notice` (legal obligation; the only use of orange), `.cs-process` (numbered steps on a line drawn by scroll), `.cs-iot-contact` (large phone number) beside the strengths as `.cs-rows`.
+- **Portfolio preview** (`#projects`): from `_data/featured_projects.yml`. Entries with `screens` (+ `tone: sky|night`) are shown large in `.cs-showcase`; the rest become `.cs-projects` rows. Keep in sync with `_pages/portfolio.html`.
+- **Contact** (`.site-section--deep`): email, phone and location as a `dl`.
 
-**Motion (`assets/js/codestove.js`, loaded after AOS in `_includes/scripts.html`):**
-- `AOS.init` (once, 700ms, offset 60); hero keyword rolls every 3s; `.masthead.is-scrolled` is toggled after 12px of scroll (adds a shadow); any `[data-count]` element counts up when scrolled into view (`data-suffix`, optional `data-count-delay` in ms); `[data-parallax]` images drift on scroll; `.cs-process` auto-highlights steps; `.cs-carousel` buttons scroll by one card.
-- No GSAP/Swiper: parallax, the stepper and the carousel are small vanilla implementations in `codestove.js`, so the only third-party scripts are jQuery (bundled) and AOS (CDN).
-- Put `data-aos` on elements INSIDE a `section.site-section`, never on the section itself (the theme positions sections with `translateX(-50%)`; AOS would override that transform). `_codestove.scss` also force-neutralizes any `section.site-section[data-aos]`.
-- `body { overflow-x: hidden }` is required because `fade-left/right` slide elements in from off-canvas.
-- All decorative motion is disabled under `prefers-reduced-motion`.
+**Portfolio page (`_pages/portfolio.html`):** `.cs-page-hero` with the facts line, live apps (`.cs-app` rows with `.cs-app__screens`; screens in `assets/images/apps/*.webp` come from the public app sites), filter buttons (`aria-pressed`), and `.timeline-year` groups with a sticky year. The filter sets `hidden` on `.timeline-item` and on years left empty.
+
+**Layout and type:** one `h1` per page, sections use `h2`. `html` is reset to 100% (the theme scaled it to 22px). `section.site-section`, `.portfolio-page`, `.cs-hero` and `.cs-clients` are full-bleed (`100vw` + `translateX(-50%)`) and pad themselves back to `--cs-max`; do not animate `transform` on them.
+
+**Motion:** content is always visible without JS or animation. Only three moments: hero photo reveal (CSS), keyword roll (`codestove.js`), process line (`animation-timeline: view()`, static where unsupported). All off under `prefers-reduced-motion`. No third-party scripts besides the bundled jQuery.
 
 **Cache busting:** `main.css` and `codestove.js` are linked with `?v={{ site.time | date: '%s' }}` (`_includes/head.html`, `_includes/scripts.html`), so every build gets a fresh URL. Without this the browser kept serving stale JS during local development.
 
@@ -248,11 +247,11 @@ Value: ryoostar.github.io
 - Portfolio "년간 운영" stat is computed from 2022 at build time (`site.time`).
 - Footer social links come from `footer.links` in `_config.yml`; entries without `url` are skipped by `_includes/footer.html`.
 
-**Data files:** `_data/clients.yml` (marquee), `_data/featured_projects.yml` (homepage carousel: title, year, category `iot|web|platform|marketing`, category_label, icon, client, summary).
+**Data files:** `_data/clients.yml` (client list), `_data/featured_projects.yml` (homepage projects: title, year, category, category_label, client, summary, optional `tone` + `screens`).
 
 **Important Design Notes:**
 - Images use `.webp` format for optimal performance
-- Color palette: `--cs-blue #3b9cba`, `--cs-purple #6f42c1`, `--cs-orange #ff7a45`, ink `#14191f`
+- Color palette: `--cs-blue #3b9cba` (graphics only, fails contrast as text), `--cs-blue-text #1f6a82`, `--cs-deep #0f3947`, `--cs-tint #eaf4f7`, `--cs-orange #b5400f`, ink `#14191f`
 - All text content is in Korean
 
 ### Troubleshooting

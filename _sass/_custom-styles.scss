@@ -1,85 +1,10 @@
-/* Custom stylesheet, add your own styles here */
+/* Older customizations still in use. New styles go in _codestove.scss. */
 
-/* ==========================================================================
-   Modern Design Enhancements for CodeStove
-   ========================================================================== */
+/* No scroll-behavior: smooth here: the SmoothScroll plugin in main.min.js already
+   animates anchor links, and the two together stop short of the target. */
 
-/* Smooth Scroll */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Enhanced Gallery Cards */
+/* Gallery (_includes/gallery) */
 .gallery__item {
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   border-radius: 8px;
   overflow: hidden;
-}
-
-.gallery__item:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
-}
-
-.gallery__item img {
-  transition: transform 0.3s ease;
-}
-
-.gallery__item:hover img {
-  transform: scale(1.03);
-}
-
-/* Section Headers Enhancement */
-.site-section h1 {
-  position: relative;
-  padding-bottom: 1rem;
-  margin-bottom: 2rem;
-}
-
-.site-section h1::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 60px;
-  height: 3px;
-  background: linear-gradient(90deg, #3b9cba, #6f777d);
-  border-radius: 2px;
-}
-
-/* Improved Section Separator */
-hr.section-sep {
-  height: 1px !important;
-  border: none !important;
-  background: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.1), transparent) !important;
-  margin: 3rem auto !important;
-}
-
-/* Image Text Row Enhancement */
-.itr-container {
-  transition: all 0.3s ease;
-}
-
-.itr-image {
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s ease;
-}
-
-.itr-container:hover .itr-image {
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-  transform: scale(1.02);
-}
-
-/* Professional subtle enhancements for text */
-.site-section h2 {
-  color: #2c3e50;
-  font-weight: 600;
-}
-
-.site-section p {
-  line-height: 1.8;
-  color: #5a6c7d;
 }

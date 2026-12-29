@@ -5,29 +5,27 @@ permalink: /portfolio/
 ---
 
 <section class="portfolio-page">
-  <div class="cs-page-hero">
-    <div class="cs-page-hero__bg" aria-hidden="true">
-      <span class="cs-blob cs-blob--1"></span>
-      <span class="cs-blob cs-blob--2"></span>
-    </div>
-    <div class="cs-page-hero__inner">
-      <p class="cs-hero__eyebrow" data-aos="fade-up">Portfolio <span>·</span> 2022 – {{ site.time | date: "%Y" }}</p>
-      <h1 class="cs-page-hero__title" data-aos="fade-up" data-aos-delay="100">
-        고객과 함께 만들어온<br />
-        <span class="cs-text-gradient">프로젝트 이야기</span>
-      </h1>
-      <p class="cs-page-hero__lead" data-aos="fade-up" data-aos-delay="200">
-        엔터프라이즈 소프트웨어부터 제주 현장의 IoT 설치까지,<br class="cs-br-desktop" />
-        코드스토브가 기획·설계·구현을 맡아 완성한 프로젝트들입니다.
+  <header class="cs-page-hero">
+    <h1>고객과 함께 만들어온 프로젝트 이야기</h1>
+    <div>
+      <p class="cs-page-hero__lead">
+        엔터프라이즈 소프트웨어부터 제주 현장의 IoT 설치까지, 코드스토브가
+        기획·설계·구현을 맡아 완성한 프로젝트들입니다.
       </p>
+      {%- comment -%} 운영 연수는 2022년 첫 프로젝트 기준, 빌드 시점 연도로 자동 계산 {%- endcomment -%}
+      {%- assign cs_years = site.time | date: "%Y" | minus: 2022 %}
+      <ul class="cs-facts">
+        <li><strong>15+</strong> 완료 프로젝트</li>
+        <li><strong>{{ cs_years }}</strong>년간 운영</li>
+        <li><strong>10+</strong> 협력 고객사</li>
+        <li><strong>5</strong> 전문 분야</li>
+      </ul>
     </div>
-  </div>
-
+  </header>
 
   <!-- 운영 중인 모바일 앱 -->
   <div class="cs-apps" id="apps">
-    <div class="cs-apps__head" data-aos="fade-up">
-      <p class="cs-apps__eyebrow">Live · 운영 중</p>
+    <div class="cs-apps__head">
       <h2>지금 스토어에서 만날 수 있는 앱</h2>
       <p class="cs-apps__lead">
         코드스토브가 직접 기획·개발하고 운영 중인 모바일 앱입니다. 자체 서비스 두 개와
@@ -36,17 +34,17 @@ permalink: /portfolio/
     </div>
 
     <div class="cs-app-grid">
-      <article class="cs-app" data-aos="fade-up" data-aos-delay="0">
+      <article class="cs-app">
         <div class="cs-app__top">
           <img class="cs-app__icon" src="/assets/images/apps/hahaha.webp" alt="하하하 바이블 탐험 앱 아이콘" width="64" height="64" loading="lazy" />
           <div>
-            <span class="cs-app__name">하하하 바이블 탐험</span>
+            <h3 class="cs-app__name">하하하 바이블 탐험</h3>
             <span class="cs-app__tagline">어린이 성경 어드벤처 게임</span>
           </div>
         </div>
         <ul class="cs-app__platforms">
-          <li><i class="fab fa-apple"></i> iOS</li>
-          <li><i class="fab fa-google-play"></i> Android</li>
+          <li><i class="fab fa-apple" aria-hidden="true"></i> iOS</li>
+          <li><i class="fab fa-google-play" aria-hidden="true"></i> Android</li>
           <li>한국어 · English</li>
         </ul>
         <p>
@@ -55,25 +53,29 @@ permalink: /portfolio/
           성경 퀴즈로 8~14세 어린이와 주일학교를 위해 만들었습니다. 광고가 없고
           개인정보를 수집하지 않습니다.
         </p>
-        <p class="cs-app__meta"><i class="fas fa-rocket"></i>2026년 10월 출시 · 시즌 1 창세기 무료 · 다음 시즌 준비 중</p>
+        <p class="cs-app__meta">2026년 10월 출시 · 시즌 1 창세기 무료 · 다음 시즌 준비 중</p>
         <div class="cs-app__links">
-          <a class="cs-store-btn" href="https://apps.apple.com/kr/app/id6821260857" target="_blank" rel="noopener"><i class="fab fa-apple"></i> App Store</a>
-          <a class="cs-store-btn" href="https://play.google.com/store/apps/details?id=io.codestove.biblejourney" target="_blank" rel="noopener"><i class="fab fa-google-play"></i> Google Play</a>
-          <a class="cs-store-btn cs-store-btn--ghost" href="https://shine-codestove.github.io/hahaha-bible-site/" target="_blank" rel="noopener"><i class="fas fa-globe"></i> 소개 사이트</a>
+          <a class="cs-store-btn" href="https://apps.apple.com/kr/app/id6821260857" target="_blank" rel="noopener"><i class="fab fa-apple" aria-hidden="true"></i> App Store</a>
+          <a class="cs-store-btn" href="https://play.google.com/store/apps/details?id=io.codestove.biblejourney" target="_blank" rel="noopener"><i class="fab fa-google-play" aria-hidden="true"></i> Google Play</a>
+          <a class="cs-store-btn cs-store-btn--ghost" href="https://shine-codestove.github.io/hahaha-bible-site/" target="_blank" rel="noopener"><i class="fas fa-globe" aria-hidden="true"></i> 소개 사이트</a>
+        </div>
+        <div class="cs-app__screens">
+          <img src="/assets/images/apps/hahaha-title.webp" alt="하하하 바이블 탐험 시작 화면" width="480" height="1039" loading="lazy" />
+          <img src="/assets/images/apps/hahaha-ark.webp" alt="하하하 바이블 탐험의 방주 짓기 게임 화면" width="480" height="1039" loading="lazy" />
         </div>
       </article>
 
-      <article class="cs-app" data-aos="fade-up" data-aos-delay="120">
+      <article class="cs-app">
         <div class="cs-app__top">
           <img class="cs-app__icon" src="/assets/images/apps/nwbw.webp" alt="NWBW 앱 아이콘" width="64" height="64" loading="lazy" />
           <div>
-            <span class="cs-app__name">NWBW</span>
+            <h3 class="cs-app__name">NWBW</h3>
             <span class="cs-app__tagline">Apple Watch 트레일 러닝 내비게이션</span>
           </div>
         </div>
         <ul class="cs-app__platforms">
-          <li><i class="fab fa-apple"></i> iOS</li>
-          <li><i class="fas fa-stopwatch"></i> Apple Watch</li>
+          <li><i class="fab fa-apple" aria-hidden="true"></i> iOS</li>
+          <li><i class="fas fa-stopwatch" aria-hidden="true"></i> Apple Watch</li>
           <li>한국어 · English</li>
         </ul>
         <p>
@@ -82,24 +84,28 @@ permalink: /portfolio/
           iPhone 없이 워치 단독 실행과 Companion Mode까지, 트레일 러너가 대회에서
           직접 쓰며 다듬고 있는 앱입니다.
         </p>
-        <p class="cs-app__meta"><i class="fas fa-rocket"></i>2026년 1월 출시 · 지속 업데이트 중</p>
+        <p class="cs-app__meta">2026년 1월 출시 · 지속 업데이트 중</p>
         <div class="cs-app__links">
-          <a class="cs-store-btn" href="https://apps.apple.com/kr/app/id6758130832" target="_blank" rel="noopener"><i class="fab fa-apple"></i> App Store</a>
-          <a class="cs-store-btn cs-store-btn--ghost" href="https://shine-codestove.github.io/nwbw-site/" target="_blank" rel="noopener"><i class="fas fa-globe"></i> 소개 사이트</a>
+          <a class="cs-store-btn" href="https://apps.apple.com/kr/app/id6758130832" target="_blank" rel="noopener"><i class="fab fa-apple" aria-hidden="true"></i> App Store</a>
+          <a class="cs-store-btn cs-store-btn--ghost" href="https://shine-codestove.github.io/nwbw-site/" target="_blank" rel="noopener"><i class="fas fa-globe" aria-hidden="true"></i> 소개 사이트</a>
+        </div>
+        <div class="cs-app__screens">
+          <img src="/assets/images/apps/nwbw-course.webp" alt="NWBW 코스 상세 화면의 지도와 고도 프로필" width="480" height="1043" loading="lazy" />
+          <img src="/assets/images/apps/nwbw-watch.webp" alt="Apple Watch에서 방향과 남은 거리를 안내하는 NWBW 화면" width="422" height="514" loading="lazy" />
         </div>
       </article>
 
-      <article class="cs-app" data-aos="fade-up" data-aos-delay="240">
+      <article class="cs-app">
         <div class="cs-app__top">
           <img class="cs-app__icon" src="/assets/images/apps/ecobrity.webp" alt="에코브리티 앱 아이콘" width="64" height="64" loading="lazy" />
           <div>
-            <span class="cs-app__name">에코브리티</span>
+            <h3 class="cs-app__name">에코브리티</h3>
             <span class="cs-app__tagline">PET 수거로봇 '돌리도' 이용자 앱</span>
           </div>
         </div>
         <ul class="cs-app__platforms">
-          <li><i class="fab fa-apple"></i> iOS</li>
-          <li><i class="fab fa-google-play"></i> Android</li>
+          <li><i class="fab fa-apple" aria-hidden="true"></i> iOS</li>
+          <li><i class="fab fa-google-play" aria-hidden="true"></i> Android</li>
           <li>React Native</li>
         </ul>
         <p>
@@ -107,42 +113,35 @@ permalink: /portfolio/
           가까운 수거로봇 위치 탐색, 투입 포인트 적립·교환, 이용 내역 조회를 제공하며,
           2023년 개발 이후 코드스토브가 운영과 업데이트를 맡고 있습니다.
         </p>
-        <p class="cs-app__meta"><i class="fas fa-building"></i>고객사 (주)티알 · 2023년 출시 · 운영·유지보수 진행 중</p>
+        <p class="cs-app__meta">고객사 (주)티알 · 2023년 출시 · 운영·유지보수 진행 중</p>
         <div class="cs-app__links">
-          <a class="cs-store-btn" href="https://apps.apple.com/kr/app/id6443879418" target="_blank" rel="noopener"><i class="fab fa-apple"></i> App Store</a>
-          <a class="cs-store-btn" href="https://play.google.com/store/apps/details?id=com.ecobrity" target="_blank" rel="noopener"><i class="fab fa-google-play"></i> Google Play</a>
-          <a class="cs-store-btn cs-store-btn--ghost" href="https://ecobrity.com" target="_blank" rel="noopener"><i class="fas fa-globe"></i> 돌리도 웹사이트</a>
+          <a class="cs-store-btn" href="https://apps.apple.com/kr/app/id6443879418" target="_blank" rel="noopener"><i class="fab fa-apple" aria-hidden="true"></i> App Store</a>
+          <a class="cs-store-btn" href="https://play.google.com/store/apps/details?id=com.ecobrity" target="_blank" rel="noopener"><i class="fab fa-google-play" aria-hidden="true"></i> Google Play</a>
+          <a class="cs-store-btn cs-store-btn--ghost" href="https://ecobrity.com" target="_blank" rel="noopener"><i class="fas fa-globe" aria-hidden="true"></i> 돌리도 웹사이트</a>
         </div>
       </article>
     </div>
   </div>
 
   <!-- 카테고리 필터 -->
-  <div class="portfolio-filter" data-aos="fade-up">
-    <button class="filter-btn active" data-filter="all">전체</button>
-    <button class="filter-btn" data-filter="web">웹/앱 개발</button>
-    <button class="filter-btn" data-filter="iot">IoT / AIoT</button>
-    <button class="filter-btn" data-filter="platform">플랫폼 / 시스템</button>
-    <button class="filter-btn" data-filter="marketing">마케팅</button>
+  <div class="portfolio-filter" role="group" aria-label="프로젝트 분야 필터">
+    <button type="button" class="filter-btn" aria-pressed="true" data-filter="all">전체</button>
+    <button type="button" class="filter-btn" aria-pressed="false" data-filter="web">웹/앱 개발</button>
+    <button type="button" class="filter-btn" aria-pressed="false" data-filter="iot">IoT / AIoT</button>
+    <button type="button" class="filter-btn" aria-pressed="false" data-filter="platform">플랫폼 / 시스템</button>
+    <button type="button" class="filter-btn" aria-pressed="false" data-filter="marketing">마케팅</button>
   </div>
 
   <!-- 타임라인 -->
   <div class="timeline">
-    <!-- ===== 2026 ===== -->
-    <div class="timeline-year-marker">
-      <span>2026</span>
-    </div>
+    <section class="timeline-year">
+    <h2>2026</h2>
+    <div class="timeline-entries">
 
-    <div class="timeline-item right" data-category="web">
-      <div class="timeline-dot">
-        <i class="fas fa-book-bible"></i>
-      </div>
-      <div class="timeline-card">
-        <div class="timeline-card-header">
-          <span class="category-badge web">웹/앱 개발</span>
-          <span class="timeline-client"
-            ><i class="fas fa-building"></i> CODESTOVE 자체 서비스</span
-          >
+    <article class="timeline-item" data-category="web">
+        <div class="timeline-meta">
+          <span>웹/앱 개발</span>
+          <span>CODESTOVE 자체 서비스</span>
         </div>
         <h3>하하하 바이블 탐험 출시</h3>
         <p>
@@ -151,23 +150,16 @@ permalink: /portfolio/
           한국어·영어 지원, 광고와 개인정보 수집 없음.
         </p>
         <div class="timeline-links">
-          <a class="cs-store-btn" href="https://apps.apple.com/kr/app/id6821260857" target="_blank" rel="noopener"><i class="fab fa-apple"></i> App Store</a>
-          <a class="cs-store-btn" href="https://play.google.com/store/apps/details?id=io.codestove.biblejourney" target="_blank" rel="noopener"><i class="fab fa-google-play"></i> Google Play</a>
-          <a class="cs-store-btn cs-store-btn--ghost" href="https://shine-codestove.github.io/hahaha-bible-site/" target="_blank" rel="noopener"><i class="fas fa-globe"></i> 소개 사이트</a>
+          <a class="cs-store-btn" href="https://apps.apple.com/kr/app/id6821260857" target="_blank" rel="noopener"><i class="fab fa-apple" aria-hidden="true"></i> App Store</a>
+          <a class="cs-store-btn" href="https://play.google.com/store/apps/details?id=io.codestove.biblejourney" target="_blank" rel="noopener"><i class="fab fa-google-play" aria-hidden="true"></i> Google Play</a>
+          <a class="cs-store-btn cs-store-btn--ghost" href="https://shine-codestove.github.io/hahaha-bible-site/" target="_blank" rel="noopener"><i class="fas fa-globe" aria-hidden="true"></i> 소개 사이트</a>
         </div>
-      </div>
-    </div>
+    </article>
 
-    <div class="timeline-item left" data-category="web">
-      <div class="timeline-dot">
-        <i class="fas fa-person-running"></i>
-      </div>
-      <div class="timeline-card">
-        <div class="timeline-card-header">
-          <span class="category-badge web">웹/앱 개발</span>
-          <span class="timeline-client"
-            ><i class="fas fa-building"></i> CODESTOVE 자체 서비스</span
-          >
+    <article class="timeline-item" data-category="web">
+        <div class="timeline-meta">
+          <span>웹/앱 개발</span>
+          <span>CODESTOVE 자체 서비스</span>
         </div>
         <h3>NWBW 트레일 러닝 내비게이션 출시</h3>
         <p>
@@ -176,31 +168,25 @@ permalink: /portfolio/
           실행. 출시 후 음성 안내와 영어 UI 등을 지속 업데이트.
         </p>
         <div class="timeline-links">
-          <a class="cs-store-btn" href="https://apps.apple.com/kr/app/id6758130832" target="_blank" rel="noopener"><i class="fab fa-apple"></i> App Store</a>
-          <a class="cs-store-btn cs-store-btn--ghost" href="https://shine-codestove.github.io/nwbw-site/" target="_blank" rel="noopener"><i class="fas fa-globe"></i> 소개 사이트</a>
+          <a class="cs-store-btn" href="https://apps.apple.com/kr/app/id6758130832" target="_blank" rel="noopener"><i class="fab fa-apple" aria-hidden="true"></i> App Store</a>
+          <a class="cs-store-btn cs-store-btn--ghost" href="https://shine-codestove.github.io/nwbw-site/" target="_blank" rel="noopener"><i class="fas fa-globe" aria-hidden="true"></i> 소개 사이트</a>
         </div>
-      </div>
-    </div>
+    </article>
 
-    <!-- ===== 2025 ===== -->
-    <div class="timeline-year-marker">
-      <span>2025</span>
     </div>
+    </section>
 
-    <div class="timeline-item right" data-category="iot">
-      <div class="timeline-dot">
-        <i class="fas fa-wind"></i>
-      </div>
-      <div class="timeline-card">
-        <div class="timeline-card-header">
-          <span class="category-badge iot">IoT / AIoT</span>
-          <span class="timeline-client"
-            ><i class="fas fa-building"></i> 한국환경공단 협력</span
-          >
+    <section class="timeline-year">
+    <h2>2025</h2>
+    <div class="timeline-entries">
+
+    <article class="timeline-item" data-category="iot">
+        <div class="timeline-meta">
+          <span>IoT / AIoT</span>
+          <span>한국환경공단 협력</span>
         </div>
         <h3>
-          소규모 사업장 대기오염방지시설 <br />
-          IoT 설치 지원사업 2차
+          소규모 사업장 대기오염방지시설 IoT 설치 지원사업 2차
         </h3>
         <p>
           2024년 사업 성과를 기반으로 제주시·서귀포시 추가 사업장 대상 IoT
@@ -214,181 +200,127 @@ permalink: /portfolio/
         </p>
 
         <div class="install-stats">
-          <span><i class="fas fa-list-check"></i> 추가 설치 진행 중</span>
-          <span><i class="fas fa-map-marker-alt"></i> 제주시 / 서귀포시</span>
+          <span>추가 설치 진행 중</span>
+          <span>제주시 / 서귀포시</span>
         </div>
-      </div>
-    </div>
+    </article>
 
-    <div class="timeline-item left" data-category="platform">
-      <div class="timeline-dot">
-        <i class="fas fa-database"></i>
-      </div>
-      <div class="timeline-card">
-        <div class="timeline-card-header">
-          <span class="category-badge platform">플랫폼 / 시스템</span>
-          <span class="pjt-phase">3차</span>
+    <article class="timeline-item" data-category="platform">
+        <div class="timeline-meta">
+          <span>플랫폼 / 시스템</span>
+          <span>3차</span>
         </div>
         <h3>연구 데이터 통합 분석 플랫폼 완성</h3>
         <p>
           멀티 테넌트 지원, AI 기반 데이터 인사이트 자동 생성, 외부 시스템 연동
           API 등 최종 고도화 개발. 운영 안정화 및 유지보수 체계 구축.
         </p>
-      </div>
-    </div>
+    </article>
 
-    <div class="timeline-item right" data-category="platform">
-      <div class="timeline-dot">
-        <i class="fas fa-table-tennis-paddle-ball"></i>
-      </div>
-      <div class="timeline-card">
-        <div class="timeline-card-header">
-          <span class="category-badge platform">플랫폼 / 시스템</span>
-          <span class="timeline-client"
-            ><i class="fas fa-building"></i> 탁구발전소</span
-          >
+    <article class="timeline-item" data-category="platform">
+        <div class="timeline-meta">
+          <span>플랫폼 / 시스템</span>
+          <span>탁구발전소</span>
         </div>
         <h3>무인 탁구장 운영 플랫폼 개선</h3>
         <p>
           무인 탁구장 예약·결제·입장 관리 플랫폼의 기능 개선. 사용자 경험 향상을
           위한 UI 리뉴얼, 결제 시스템 안정화, 운영 관리자 대시보드 고도화.
         </p>
-      </div>
-    </div>
+    </article>
 
-    <div class="timeline-item left" data-category="web">
-      <div class="timeline-dot">
-        <i class="fas fa-music"></i>
-      </div>
-      <div class="timeline-card">
-        <div class="timeline-card-header">
-          <span class="category-badge web">웹/앱 개발</span>
-          <span class="timeline-client"
-            ><i class="fas fa-building"></i> 폰드메이커스</span
-          >
+    <article class="timeline-item" data-category="web">
+        <div class="timeline-meta">
+          <span>웹/앱 개발</span>
+          <span>폰드메이커스</span>
         </div>
         <h3>NFT 음원 거래 플랫폼 개발</h3>
         <p>
           블록체인 기반 음원 NFT 발행·거래 플랫폼 개발. 음원 DRM 연동, 스마트
           컨트랙트 기반 저작권 관리, 아티스트·리스너 마켓플레이스 구현.
         </p>
-      </div>
-    </div>
+    </article>
 
-    <!-- ===== 2024 ===== -->
-    <div class="timeline-year-marker">
-      <span>2024</span>
     </div>
+    </section>
 
-    <div class="timeline-item left" data-category="iot">
-      <div class="timeline-dot">
-        <i class="fas fa-industry"></i>
-      </div>
-      <div class="timeline-card">
-        <div class="timeline-card-header">
-          <span class="category-badge iot">IoT / AIoT</span>
-          <span class="timeline-client"
-            ><i class="fas fa-building"></i> 한국환경공단 협력</span
-          >
+    <section class="timeline-year">
+    <h2>2024</h2>
+    <div class="timeline-entries">
+
+    <article class="timeline-item" data-category="iot">
+        <div class="timeline-meta">
+          <span>IoT / AIoT</span>
+          <span>한국환경공단 협력</span>
         </div>
         <h3>
-          소규모 대기배출시설 <br />
-          IoT 측정기기 설치 사업
+          소규모 대기배출시설 IoT 측정기기 설치 사업
         </h3>
         <p>제주도내 최초 환경공단에 공식 설치사업자로 등록</p>
         <div class="install-stats">
-          <span><i class="fas fa-check-circle"></i>환경공단 등록 업체</span>
-          <span><i class="fas fa-map-marker-alt"></i> 제주특별자치도</span>
+          <span>환경공단 등록 업체</span>
+          <span>제주특별자치도</span>
         </div>
-      </div>
-    </div>
+    </article>
 
-    <div class="timeline-item right" data-category="platform">
-      <div class="timeline-dot">
-        <i class="fas fa-handshake"></i>
-      </div>
-      <div class="timeline-card">
-        <div class="timeline-card-header">
-          <span class="category-badge platform">플랫폼 / 시스템</span>
-          <span class="timeline-client"
-            ><i class="fas fa-building"></i> 아카라코리아</span
-          >
+    <article class="timeline-item" data-category="platform">
+        <div class="timeline-meta">
+          <span>플랫폼 / 시스템</span>
+          <span>아카라코리아</span>
         </div>
         <h3>B2B CRM Master 플랫폼 개발</h3>
         <p>
           B2B 영업 및 고객 관계 관리를 위한 CRM Master 플랫폼 구축. 고객사 정보
           관리, 영업 파이프라인 추적, 계약·견적 관리, 통합 리포트 기능 제공.
         </p>
-      </div>
-    </div>
+    </article>
 
-    <div class="timeline-item left" data-category="platform">
-      <div class="timeline-dot">
-        <i class="fas fa-chart-line"></i>
-      </div>
-      <div class="timeline-card">
-        <div class="timeline-card-header">
-          <span class="category-badge platform">플랫폼 / 시스템</span>
-          <span class="pjt-phase">2차</span>
+    <article class="timeline-item" data-category="platform">
+        <div class="timeline-meta">
+          <span>플랫폼 / 시스템</span>
+          <span>2차</span>
         </div>
         <h3>연구 데이터 통합 분석 플랫폼 고도화</h3>
         <p>
           1차 플랫폼 기반 위에 추가 데이터 소스 통합, 분석 기능 고도화, 성능
           최적화 및 사용자 피드백 반영을 통한 플랫폼 확장 개발.
         </p>
-      </div>
-    </div>
+    </article>
 
-    <!-- ===== 2023 ===== -->
-    <div class="timeline-year-marker">
-      <span>2023</span>
     </div>
+    </section>
 
-    <div class="timeline-item right" data-category="platform">
-      <div class="timeline-dot">
-        <i class="fas fa-boxes"></i>
-      </div>
-      <div class="timeline-card">
-        <div class="timeline-card-header">
-          <span class="category-badge platform">플랫폼 / 시스템</span>
-          <span class="timeline-client"
-            ><i class="fas fa-building"></i> 상명판지</span
-          >
+    <section class="timeline-year">
+    <h2>2023</h2>
+    <div class="timeline-entries">
+
+    <article class="timeline-item" data-category="platform">
+        <div class="timeline-meta">
+          <span>플랫폼 / 시스템</span>
+          <span>상명판지</span>
         </div>
         <h3>재고관리 및 수발주 시스템 개발</h3>
         <p>
           상자 제조업체를 위한 재고 관리 및 수발주 업무 자동화 시스템 설계·개발.
           실시간 재고 현황 추적, 발주/수주 처리, 거래처 관리 기능 제공.
         </p>
-      </div>
-    </div>
+    </article>
 
-    <div class="timeline-item left" data-category="web">
-      <div class="timeline-dot">
-        <i class="fas fa-shopping-cart"></i>
-      </div>
-      <div class="timeline-card">
-        <div class="timeline-card-header">
-          <span class="category-badge web">웹/앱 개발</span>
+    <article class="timeline-item" data-category="web">
+        <div class="timeline-meta">
+          <span>웹/앱 개발</span>
         </div>
         <h3>굿즈 제조업체 B2B 주문 사이트 UI 개발</h3>
         <p>
           굿즈 제조 기업 대상 B2B 주문 관리 플랫폼의 프론트엔드 UI 개발.
           직관적인 주문 흐름 설계 및 반응형 인터페이스 구현.
         </p>
-      </div>
-    </div>
+    </article>
 
-    <div class="timeline-item right" data-category="web">
-      <div class="timeline-dot">
-        <i class="fas fa-mobile-alt"></i>
-      </div>
-      <div class="timeline-card">
-        <div class="timeline-card-header">
-          <span class="category-badge web">웹/앱 개발</span>
-          <span class="timeline-client"
-            ><i class="fas fa-building"></i> (주)티알</span
-          >
+    <article class="timeline-item" data-category="web">
+        <div class="timeline-meta">
+          <span>웹/앱 개발</span>
+          <span>(주)티알</span>
         </div>
         <h3>에코브리티 모바일 앱 개발 및 운영</h3>
         <p>
@@ -396,42 +328,28 @@ permalink: /portfolio/
           탐색, 포인트 적립·교환, 이용 내역 조회 기능 구현 및 운영.
         </p>
         <div class="timeline-links">
-          <a class="cs-store-btn" href="https://apps.apple.com/kr/app/id6443879418" target="_blank" rel="noopener"><i class="fab fa-apple"></i> App Store</a>
-          <a class="cs-store-btn" href="https://play.google.com/store/apps/details?id=com.ecobrity" target="_blank" rel="noopener"><i class="fab fa-google-play"></i> Google Play</a>
-          <a class="cs-store-btn cs-store-btn--ghost" href="https://ecobrity.com" target="_blank" rel="noopener"><i class="fas fa-globe"></i> 돌리도 웹사이트</a>
+          <a class="cs-store-btn" href="https://apps.apple.com/kr/app/id6443879418" target="_blank" rel="noopener"><i class="fab fa-apple" aria-hidden="true"></i> App Store</a>
+          <a class="cs-store-btn" href="https://play.google.com/store/apps/details?id=com.ecobrity" target="_blank" rel="noopener"><i class="fab fa-google-play" aria-hidden="true"></i> Google Play</a>
+          <a class="cs-store-btn cs-store-btn--ghost" href="https://ecobrity.com" target="_blank" rel="noopener"><i class="fas fa-globe" aria-hidden="true"></i> 돌리도 웹사이트</a>
         </div>
-      </div>
-    </div>
+    </article>
 
-    <div class="timeline-item left" data-category="iot">
-      <div class="timeline-dot">
-        <i class="fas fa-building"></i>
-      </div>
-      <div class="timeline-card">
-        <div class="timeline-card-header">
-          <span class="category-badge iot">IoT / AIoT</span>
-          <span class="timeline-client"
-            ><i class="fas fa-building"></i> 아카라코리아</span
-          >
+    <article class="timeline-item" data-category="iot">
+        <div class="timeline-meta">
+          <span>IoT / AIoT</span>
+          <span>아카라코리아</span>
         </div>
         <h3>스마트빌딩 관제 시스템 개발</h3>
         <p>
           무인 오피스 관리를 위한 IoT 기반 관제 시스템 개발. 출입 통제,
           조명·냉난방 자동화, 에너지 사용량 모니터링, 실시간 대시보드 제공.
         </p>
-      </div>
-    </div>
+    </article>
 
-    <div class="timeline-item right" data-category="iot">
-      <div class="timeline-dot">
-        <i class="fas fa-heart-pulse"></i>
-      </div>
-      <div class="timeline-card">
-        <div class="timeline-card-header">
-          <span class="category-badge iot">IoT / AIoT</span>
-          <span class="timeline-client"
-            ><i class="fas fa-building"></i> 양주복지관</span
-          >
+    <article class="timeline-item" data-category="iot">
+        <div class="timeline-meta">
+          <span>IoT / AIoT</span>
+          <span>양주복지관</span>
         </div>
         <h3>양주복지관 IoT 관제 시스템 개발</h3>
         <p>
@@ -439,17 +357,12 @@ permalink: /portfolio/
           수 있는 관제 시스템 개발. AI 모델을 활용한 이상·위험 패턴 자동 감지 및
           알림 기능 탑재.
         </p>
-      </div>
-    </div>
+    </article>
 
-    <div class="timeline-item left" data-category="platform">
-      <div class="timeline-dot">
-        <i class="fas fa-chart-bar"></i>
-      </div>
-      <div class="timeline-card">
-        <div class="timeline-card-header">
-          <span class="category-badge platform">플랫폼 / 시스템</span>
-          <span class="pjt-phase">1차</span>
+    <article class="timeline-item" data-category="platform">
+        <div class="timeline-meta">
+          <span>플랫폼 / 시스템</span>
+          <span>1차</span>
         </div>
         <h3>연구 데이터 통합 분석 플랫폼 개발</h3>
         <p>
@@ -457,24 +370,19 @@ permalink: /portfolio/
           레포트 생성 기능 개발. 연구자가 데이터를 직관적으로 분석할 수 있는
           환경 제공.
         </p>
-      </div>
-    </div>
+    </article>
 
-    <!-- ===== 2022 ===== -->
-    <div class="timeline-year-marker">
-      <span>2022</span>
     </div>
+    </section>
 
-    <div class="timeline-item right" data-category="iot">
-      <div class="timeline-dot">
-        <i class="fas fa-microchip"></i>
-      </div>
-      <div class="timeline-card">
-        <div class="timeline-card-header">
-          <span class="category-badge iot">IoT / AIoT</span>
-          <span class="timeline-client"
-            ><i class="fas fa-building"></i> 아카라코리아</span
-          >
+    <section class="timeline-year">
+    <h2>2022</h2>
+    <div class="timeline-entries">
+
+    <article class="timeline-item" data-category="iot">
+        <div class="timeline-meta">
+          <span>IoT / AIoT</span>
+          <span>아카라코리아</span>
         </div>
         <h3>애드케어 시스템 설계 및 개발</h3>
         <p>
@@ -482,168 +390,84 @@ permalink: /portfolio/
           독거노인·장애인 가정에 IoT 센서를 설치하고 실시간 모니터링 및 이상
           징후 알림 기능을 제공합니다.
         </p>
-      </div>
-    </div>
+    </article>
 
-    <div class="timeline-item left" data-category="web">
-      <div class="timeline-dot">
-        <i class="fas fa-globe"></i>
-      </div>
-      <div class="timeline-card">
-        <div class="timeline-card-header">
-          <span class="category-badge web">웹/앱 개발</span>
-          <span class="timeline-client"
-            ><i class="fas fa-building"></i> 아카라코리아</span
-          >
+    <article class="timeline-item" data-category="web">
+        <div class="timeline-meta">
+          <span>웹/앱 개발</span>
+          <span>아카라코리아</span>
         </div>
         <h3>B2B 웹사이트 개발</h3>
         <p>
           B2B 고객을 위한 제품 소개 및 문의 채널을 제공하는 반응형 웹사이트
           개발. 제품 카탈로그, 견적 문의, 파트너 관리 기능 구현.
         </p>
-      </div>
-    </div>
+    </article>
 
-    <div class="timeline-item right" data-category="marketing">
-      <div class="timeline-dot">
-        <i class="fas fa-bullhorn"></i>
-      </div>
-      <div class="timeline-card">
-        <div class="timeline-card-header">
-          <span class="category-badge marketing">마케팅</span>
-          <span class="timeline-client"
-            ><i class="fas fa-building"></i> (주)티알</span
-          >
+    <article class="timeline-item" data-category="marketing">
+        <div class="timeline-meta">
+          <span>마케팅</span>
+          <span>(주)티알</span>
         </div>
         <h3>돌리도 온라인 광고 운영</h3>
         <p>
           투명 PET 수집 분쇄 처리기 '돌리도' 및 관련 서비스의 온라인 광고 기획
           및 운영. 브랜드 인지도 제고를 위한 디지털 마케팅 캠페인 관리.
         </p>
-      </div>
-    </div>
+    </article>
 
-    <div class="timeline-item left" data-category="web">
-      <div class="timeline-dot">
-        <i class="fas fa-laptop-code"></i>
-      </div>
-      <div class="timeline-card">
-        <div class="timeline-card-header">
-          <span class="category-badge web">웹/앱 개발</span>
-          <span class="timeline-client"
-            ><i class="fas fa-building"></i> 이노비오아시아</span
-          >
+    <article class="timeline-item" data-category="web">
+        <div class="timeline-meta">
+          <span>웹/앱 개발</span>
+          <span>이노비오아시아</span>
         </div>
         <h3>회사 소개 웹사이트 개발</h3>
         <p>
           기업 아이덴티티를 반영한 반응형 회사 소개 웹사이트 구축. 기업 소개,
           서비스·제품 안내, 채용 공고 및 문의 기능 구현.
         </p>
-      </div>
+    </article>
     </div>
+    </section>
   </div>
   <!-- /timeline -->
 
-  <!-- 통계 섹션 -->
-  <div class="portfolio-stats">
-    <div class="stat-card">
-      <span class="stat-number" data-count="15" data-suffix="+">15+</span>
-      <span class="stat-label">완료 프로젝트</span>
-    </div>
-    <div class="stat-card">
-      {%- comment -%} 2022년 첫 프로젝트 기준, 빌드 시점 연도로 자동 계산 {%- endcomment -%}
-      {%- assign cs_years = site.time | date: "%Y" | minus: 2022 -%}
-      <span class="stat-number" data-count="{{ cs_years }}">{{ cs_years }}</span>
-      <span class="stat-label">년간 운영</span>
-    </div>
-    <div class="stat-card">
-      <span class="stat-number" data-count="10" data-suffix="+">10+</span>
-      <span class="stat-label">협력 고객사</span>
-    </div>
-    <div class="stat-card">
-      <span class="stat-number" data-count="5">5</span>
-      <span class="stat-label">전문 분야</span>
-    </div>
-  </div>
-
   <!-- CTA -->
-  <div class="portfolio-cta" data-aos="fade-up">
-    <div class="portfolio-cta__bg" aria-hidden="true"></div>
-    <p class="portfolio-cta__eyebrow">다음 프로젝트</p>
+  <div class="portfolio-cta">
     <h2>함께 만들 아이디어가 있으신가요?</h2>
     <p>
-      코드스토브는 기획, 설계부터 구현과 운영까지 함께합니다.<br class="cs-br-desktop" />
+      코드스토브는 기획, 설계부터 구현과 운영까지 함께합니다.
       프로젝트 규모와 관계없이 편하게 문의해 주세요.
     </p>
     <a href="/#contact-us" class="cs-btn cs-btn--light"
-      >문의하기 <i class="fas fa-arrow-right"></i
+      >문의하기 <i class="fas fa-arrow-right" aria-hidden="true"></i
     ></a>
   </div>
 </section>
 
 <script>
-  // 카테고리 필터
+  // 카테고리 필터: 해당 분야만 남기고, 항목이 없는 연도는 함께 숨긴다
   document.addEventListener("DOMContentLoaded", function () {
-    const filterBtns = document.querySelectorAll(".filter-btn");
-    const timelineItems = document.querySelectorAll(".timeline-item");
+    const buttons = document.querySelectorAll(".filter-btn");
+    const years = document.querySelectorAll(".timeline-year");
 
-    filterBtns.forEach(function (btn) {
+    buttons.forEach(function (btn) {
       btn.addEventListener("click", function () {
-        const filter = this.dataset.filter;
+        const filter = btn.dataset.filter;
 
-        filterBtns.forEach(function (b) {
-          b.classList.remove("active");
-        });
-        this.classList.add("active");
-
-        timelineItems.forEach(function (item) {
-          if (filter === "all" || item.dataset.category === filter) {
-            item.style.display = "";
-            item.style.opacity = "0";
-            setTimeout(function () {
-              item.style.transition = "opacity 0.4s ease";
-              item.style.opacity = "1";
-            }, 50);
-          } else {
-            item.style.display = "none";
-          }
+        buttons.forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b === btn));
         });
 
-        // 연도 마커 가시성 처리
-        document
-          .querySelectorAll(".timeline-year-marker")
-          .forEach(function (marker) {
-            const nextItems = [];
-            let el = marker.nextElementSibling;
-            while (el && !el.classList.contains("timeline-year-marker")) {
-              if (el.classList.contains("timeline-item")) nextItems.push(el);
-              el = el.nextElementSibling;
-            }
-            const anyVisible = nextItems.some(function (i) {
-              return i.style.display !== "none";
-            });
-            marker.style.display = filter === "all" || anyVisible ? "" : "none";
+        years.forEach(function (year) {
+          let visible = 0;
+          year.querySelectorAll(".timeline-item").forEach(function (item) {
+            item.hidden = filter !== "all" && item.dataset.category !== filter;
+            if (!item.hidden) visible += 1;
           });
-      });
-    });
-
-    // 스크롤 애니메이션
-    const observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-          }
+          year.hidden = visible === 0;
         });
-      },
-      { threshold: 0.15 },
-    );
-
-    timelineItems.forEach(function (item) {
-      observer.observe(item);
-    });
-    document.querySelectorAll(".stat-card").forEach(function (card) {
-      observer.observe(card);
+      });
     });
   });
 </script>

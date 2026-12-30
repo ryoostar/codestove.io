@@ -21,6 +21,18 @@
   screens:
     - { src: "/assets/images/apps/nwbw-course.webp", alt: "NWBW 코스 상세 화면의 지도와 고도 프로필", width: 480, height: 1043 }
     - { src: "/assets/images/apps/nwbw-watch.webp", alt: "Apple Watch에서 방향과 남은 거리를 안내하는 NWBW 화면", width: 422, height: 514 }
+- title: "그랩코드(grabcode) 음원 정산 AI 매칭 시스템 개발"
+  year: 2026
+  category: platform
+  category_label: "플랫폼 / 시스템"
+  client: "폰드메이커스"
+  summary: "정산서마다 다르게 적힌 아티스트 이름을 등록된 아티스트와 자동으로 연결하는 AI 매칭 엔진과 검수 웹을 개발했습니다."
+- title: "그랩티켓(Grab Ticket) 얼굴 인식 본인 확인 API 개발"
+  year: 2026
+  category: platform
+  category_label: "플랫폼 / 시스템"
+  client: "폰드메이커스"
+  summary: "공연 암표와 대리 구매를 막기 위해, 미리 등록한 얼굴 정보로 티켓 소지자를 확인하는 티켓팅 API를 개발했습니다."
 - title: "소규모 사업장 대기오염방지시설 IoT 설치 지원사업 2차"
   year: 2025
   category: iot

@@ -67,7 +67,7 @@ bundle exec jekyll serve
   - `image-text-row`: Component for image+text rows
   - `gallery`: Gallery component for showcasing images
   - `popup.html`: Cookie/CDN consent banner (controlled by `show-popup` in _config.yml)
-  - `cs-hero.html`: Homepage hero: headline with a rolling keyword, plus a real installation photo and app screen. Included from `_pages/index.html`; the theme's `page__hero.html` is no longer used on the homepage.
+  - `cs-hero.html`: Homepage hero: the company-name story (code as fuel, stove as warmth) over a full-bleed stove photo. `cs-story.html` right below explains the name. The theme's `page__hero.html` is no longer used on the homepage.
   - `head/custom.html`: Favicons + Pretendard webfont (CDN)
   - `scripts.html`: Loads `main.min.js`, then `assets/js/codestove.js`
   - `editables/`: Custom editable components
@@ -89,7 +89,7 @@ bundle exec jekyll serve
 - **assets/js/**:
   - `_main.js`: Main JavaScript source (unminified)
   - `main.min.js`: Production minified bundle (generated)
-  - `codestove.js`: Not part of the bundle. Masthead scroll shadow and the hero rolling keyword. Honors `prefers-reduced-motion`.
+  - `codestove.js`: Not part of the bundle. Masthead scroll shadow only.
   - `plugins/`: jQuery plugins (fitvids, magnific-popup, greedy-navigation, smooth-scroll, gumshoe, etc.)
   - `vendor/jquery/`: jQuery library
   - Build process concatenates and minifies all JS files into `main.min.js`
@@ -221,13 +221,16 @@ Value: ryoostar.github.io
 - `_sass/_custom-styles.scss` – gallery only. Do not add `scroll-behavior: smooth`: it fights the SmoothScroll plugin in `main.min.js` and anchors stop short.
 - `assets/css/custom-styles.css` is an old, unused copy. Do not edit it.
 
-**Design direction (since 2026-12-29, reviewed with the Impeccable skill):** real photos and product screens carry the page; type, hairlines and one blue do the rest. Deliberately removed, do not bring back: gradient text, blurred blobs, floating tags, eyebrow pills above headings, icon-tile card grids, 01/02/03 numbering, logo marquee, count-up numbers, scroll fade-ins (AOS). Text is left-aligned. Check changes with `~/.claude/skills/impeccable/scripts/impeccable detect <url>` (all three pages report no findings).
+**Brand story (since 2026-12-30):** CODESTOVE = code (software) as the fuel, stove as the warmth: "코드로 불을 지펴, 세상을 따뜻하게". The homepage should feel warm, so do not use photos of IoT equipment, circuit boards or control panels there (owner's explicit request).
+
+**Design direction (reviewed with the Impeccable skill):** firelight browns set the mood; photos, product screens, type and hairlines carry the page, and the logo blue stays for links. Deliberately removed, do not bring back: gradient text, blurred blobs, floating tags, eyebrow pills above headings, icon-tile card grids, 01/02/03 numbering, logo marquee, count-up numbers, rolling keyword, scroll fade-ins (AOS). Text is left-aligned. Check changes with `~/.claude/skills/impeccable/scripts/impeccable detect <url>`.
 
 **Homepage blocks (top to bottom):**
-- **Hero** (`_includes/cs-hero.html`): `aiot-2.webp` (real installation) with the NWBW phone screen overlapping. The keyword (`.cs-roll`) turns once and settles on the first item; the title size is tuned so the longest keyword fits on one line, so re-check when changing keywords.
+- **Hero** (`_includes/cs-hero.html`): `stove.webp` (AI-generated, not a real place) fills the section with copy over the dark wall; below 861px the copy comes first and `stove-m.webp` sits under it.
+- **Story** (`_includes/cs-story.html`): the meaning of the name, a small `while (world.isCold())` code panel, and three rows backed by real projects.
 - **Clients + facts** (`_includes/cs-clients.html`, data in `_data/clients.yml`): static wrapped list and the 15+/10+/20+ figures (keep in sync with the portfolio page).
 - **Enterprise**: `.cs-split` – sticky `.cs-head` beside `.cs-rows` (term + description).
-- **AIoT**: `.cs-field`, two unequal photos. `aiot-care.webp` is a crop of the AI-looking `aiot-3.webp` that hides its garbled text; replace it with a real photo when available.
+- **AIoT**: `.cs-field`, two unequal photos: `jeju.webp` (AI-generated landscape) and `aiot-1.webp` (elderly man beside a stove).
 - **IoT Business** (tinted band): `.cs-notice` (legal obligation; the only use of orange), `.cs-process` (numbered steps on a line drawn by scroll), `.cs-iot-contact` (large phone number) beside the strengths as `.cs-rows`.
 - **Portfolio preview** (`#projects`): from `_data/featured_projects.yml`. Entries with `screens` (+ `tone: sky|night`) are shown large in `.cs-showcase`; the rest become `.cs-projects` rows. Keep in sync with `_pages/portfolio.html`.
 - **Contact** (`.site-section--deep`): email, phone and location as a `dl`.
@@ -236,7 +239,7 @@ Value: ryoostar.github.io
 
 **Layout and type:** one `h1` per page, sections use `h2`. `html` is reset to 100% (the theme scaled it to 22px). `section.site-section`, `.portfolio-page`, `.cs-hero` and `.cs-clients` are full-bleed (`100vw` + `translateX(-50%)`) and pad themselves back to `--cs-max`; do not animate `transform` on them.
 
-**Motion:** content is always visible without JS or animation. Only three moments: hero photo reveal (CSS), keyword roll (`codestove.js`), process line (`animation-timeline: view()`, static where unsupported). All off under `prefers-reduced-motion`. No third-party scripts besides the bundled jQuery.
+**Motion:** content is always visible without JS or animation. Only two moments, both CSS: the stove lighting up on load (`cs-kindle`) and the process line (`animation-timeline: view()`, static where unsupported). Both off under `prefers-reduced-motion`. No third-party scripts besides the bundled jQuery.
 
 **Cache busting:** `main.css` and `codestove.js` are linked with `?v={{ site.time | date: '%s' }}` (`_includes/head.html`, `_includes/scripts.html`), so every build gets a fresh URL. Without this the browser kept serving stale JS during local development.
 
@@ -251,7 +254,7 @@ Value: ryoostar.github.io
 
 **Important Design Notes:**
 - Images use `.webp` format for optimal performance
-- Color palette: `--cs-blue #3b9cba` (graphics only, fails contrast as text), `--cs-blue-text #1f6a82`, `--cs-deep #0f3947`, `--cs-tint #eaf4f7`, `--cs-orange #b5400f`, ink `#14191f`
+- Color palette: `--cs-blue #3b9cba` (graphics only, fails contrast as text), `--cs-blue-text #1f6a82`, `--cs-deep #2b1b13` with `--cs-deep-soft #e8d5c5` text, `--cs-ember #ffb057` (on dark only), `--cs-tint #fcf4ea`, `--cs-orange #b5400f`, ink `#14191f`
 - All text content is in Korean
 
 ### Troubleshooting

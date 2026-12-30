@@ -1,48 +1,28 @@
+{%- comment -%} 사명 이야기(code + stove)로 여는 첫 화면. 사진은 AI로 만든 이미지로, 실제 장소가 아니다. {%- endcomment -%}
 <section class="cs-hero" id="top">
-  <div class="cs-hero__inner">
-    <div class="cs-hero__copy">
-      <h1 class="cs-hero__title">
-        사람을 돕고,<br />
-        자연을 지키는
-        {%- comment -%} 키워드는 한 바퀴 돌고 첫 항목에 멈춘다 (assets/js/codestove.js). 스크린 리더에는 고정 문구만 전달. {%- endcomment -%}
-        <span class="visually-hidden">엔터프라이즈 소프트웨어</span>
-        <span class="cs-roll" aria-hidden="true">
-          <span class="cs-roll__track">
-            <span class="cs-roll__item">엔터프라이즈 소프트웨어</span>
-            <span class="cs-roll__item">AIoT 원격 관제 시스템</span>
-            <span class="cs-roll__item">대기배출 IoT 측정기기</span>
-            <span class="cs-roll__item">모바일 · 웹 플랫폼</span>
-          </span>
-        </span>
-      </h1>
+  <picture class="cs-hero__photo">
+    <source media="(max-width: 860px)" srcset="/assets/images/stove-m.webp" width="900" height="720" />
+    <img
+      src="/assets/images/stove.webp"
+      alt="저녁 무렵 제주 돌집 안에서 따뜻하게 타고 있는 난로와 그 옆에 쌓인 장작"
+      width="1664"
+      height="896"
+      fetchpriority="high"
+    />
+  </picture>
 
-      <p class="cs-hero__lead">
-        대형 금융 프로젝트를 이끈 아키텍트가 직접 설계하는 소프트웨어, 제주
-        현장에서 검증된 AIoT 솔루션. 기획부터 운영까지 함께합니다.
-      </p>
+  <div class="cs-hero__copy">
+    <h1 class="cs-hero__title">코드로 불을 지펴,<br />세상을 따뜻하게</h1>
 
-      <div class="cs-hero__actions">
-        <a href="#contact-us" class="cs-btn cs-btn--dark">문의하기 <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-        <a href="/portfolio/" class="cs-btn cs-btn--ghost">포트폴리오 보기</a>
-      </div>
-    </div>
+    <p class="cs-hero__lead">
+      코드스토브는 코드(code)를 땔감 삼아 난로(stove)처럼 사람 곁을 데우는
+      소프트웨어 회사입니다. 엔터프라이즈 소프트웨어와 AIoT, 모바일·웹 서비스를
+      기획부터 운영까지 함께합니다.
+    </p>
 
-    <div class="cs-hero__visual">
-      <img
-        class="cs-hero__site"
-        src="/assets/images/aiot-2.webp"
-        alt="현장 벽면에 나란히 설치된 대기오염방지시설 IoT 측정기기 두 대"
-        width="1512"
-        height="1126"
-        fetchpriority="high"
-      />
-      <img
-        class="cs-hero__phone"
-        src="/assets/images/apps/nwbw-course.webp"
-        alt="코드스토브가 만든 NWBW 앱의 코스 상세 화면, 지도와 고도 프로필"
-        width="480"
-        height="1043"
-      />
+    <div class="cs-hero__actions">
+      <a href="#contact-us" class="cs-btn cs-btn--ember">문의하기 <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+      <a href="/portfolio/" class="cs-btn cs-btn--outline">포트폴리오 보기</a>
     </div>
   </div>
 </section>
